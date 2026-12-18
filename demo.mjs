@@ -1,0 +1,10 @@
+import { prepare, WorkflowEngine } from './engine.mjs';
+const engine = new WorkflowEngine();
+const definition = { id:'closed-lost-review', steps:['context','draft','review','capture'] };
+const record = {id:'DEMO-001', account:'Fictional Acme', recipient:'demo@example.invalid', reason:'the original evaluation criteria'};
+const prepared = prepare(definition, record);
+console.log('Preview:', prepared);
+console.log('Review:', engine.approve(prepared, {id:'demo-reviewer', kind:'human'}));
+console.log('Capture:', engine.execute(prepared));
+console.log('Retry reuses receipt:', engine.execute(prepared));
+console.log('Local outbox:', engine.outbox);

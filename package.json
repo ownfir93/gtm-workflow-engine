@@ -1,0 +1,7 @@
+{
+  "name": "gtm-workflow-engine",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test", "demo": "node demo.mjs" },
+  "engines": { "node": ">=22" }
+}
